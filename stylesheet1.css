@@ -245,7 +245,8 @@ body::after{
         transition:max-height .35s ease;
     }
     .nav-menu.open{
-        max-height:400px;
+        max-height:calc(100vh - var(--nav-height));
+        overflow-y:auto;
     }
     .nav-menu li{
         width:100%;
@@ -516,6 +517,93 @@ h3{
     font-size:15px;
 }
 
+/* Reptilien-Shop: wie die Drohnen-Sektion, aber mit Bildfolge und dem Grün des Shops */
+
+.shop-hero{
+    height:500px;
+    background:#0a241b;
+    border-color:rgba(190,255,220,0.24);
+}
+
+.shop-hero-media{
+    position:absolute;
+    inset:-6% 0;
+}
+
+.shop-hero-media img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    animation:shop-slide 18s ease-in-out infinite;
+}
+
+/* Negative Verzögerung: das erste Bild ist sofort sichtbar */
+.shop-hero-media img:nth-child(1){ animation-delay:-2s; object-position:50% 80%; }
+.shop-hero-media img:nth-child(2){ animation-delay:4s; }
+.shop-hero-media img:nth-child(3){ animation-delay:10s; }
+.shop-hero-media img:nth-child(n+2){ animation-fill-mode:backwards; }
+
+@keyframes shop-slide{
+    0%{ opacity:0; transform:scale(1); }
+    8%{ opacity:1; }
+    33%{ opacity:1; }
+    41%{ opacity:0; transform:scale(1.1); }
+    100%{ opacity:0; transform:scale(1.1); }
+}
+
+.shop-hero .video-hero-overlay{
+    background:linear-gradient(
+        180deg,
+        rgba(10,36,27,0.2) 0%,
+        rgba(10,36,27,0.3) 50%,
+        rgba(10,36,27,0.94) 100%
+    );
+}
+
+.shop-hero .video-hero-text{
+    padding:0 16px;
+}
+
+.shop-hero .video-hero-text h3{
+    color:#a9ecc4;
+}
+
+.shop-hero .button{
+    background:#a9ecc4;
+    color:#082018;
+    box-shadow:0 0 24px rgba(169,236,196,.35);
+}
+
+@media(max-width:768px){
+    .shop-hero{
+        height:430px;
+    }
+    /* Bild oben, Text darunter auf Grün - so bleibt die ganze Figur sichtbar */
+    .shop-hero-media{
+        inset:0 0 180px;
+        -webkit-mask-image:linear-gradient(180deg, #000 75%, transparent);
+        mask-image:linear-gradient(180deg, #000 75%, transparent);
+    }
+    .shop-hero .video-hero-overlay{
+        background:transparent;
+    }
+    .shop-hero .video-hero-text{
+        bottom:20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce){
+    .shop-hero-media img{
+        animation:none;
+    }
+    .shop-hero-media img:first-child{
+        opacity:1;
+    }
+}
+
 .section-heading{
     text-align:center;
     margin-bottom:8px;
@@ -771,14 +859,6 @@ p{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap:24px;
-}
-
-/* Auf großen Bildschirmen ist die Finanzwabe-Karte doppelt so breit:
-   5 Projekte füllen dann genau 2 Reihen à 3 Plätze */
-@media(min-width:1200px){
-    .projects-grid .project-card.featured{
-        grid-column:span 2;
-    }
 }
 
 .project-card{

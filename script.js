@@ -96,6 +96,15 @@ const translations = {
 
     'personal.divider': { de: 'Persönliches', en: 'Personal' },
 
+    'nav.shop': { de: 'Reptilien-Shop', en: 'Reptile Shop' },
+    'shop.heading': { de: '3D-gedruckte Reptilien', en: '3D-Printed Reptiles' },
+    'shop.sub': { de: 'Bewegliche Figuren aus meinem 3D-Drucker', en: 'Articulated figures from my 3D printer' },
+    'shop.cta': { de: 'Zum Shop →', en: 'Visit the shop →' },
+    'projects.shopDesc': {
+        de: 'Kleiner Shop für meine 3D-Drucke, komplett serverless auf AWS: Anfragen laufen über API Gateway und Lambda, die Infrastruktur ist mit Terraform beschrieben, getrennt in Test- und Live-Umgebung.',
+        en: 'A small shop for my 3D prints, fully serverless on AWS: inquiries go through API Gateway and Lambda, the infrastructure is defined with Terraform, with separate test and live environments.'
+    },
+
     'drone.heading': { de: 'Aus der Vogelperspektive', en: 'From a Bird\'s-Eye View' },
     'drone.sub': { de: 'Aufnahmen meiner DJI Neo Drohne', en: 'Footage from my DJI Neo drone' },
     'drone.cta': { de: 'Zur Drohnen-Seite →', en: 'Visit the drone page →' },
@@ -271,7 +280,7 @@ if (sections.length) {
 
 // ==================== Parallax-Effekt fürs Drohnenvideo ====================
 const heroMedia = document.querySelector('.video-hero-media');
-const heroSection = document.querySelector('.video-hero');
+const heroSection = document.querySelector('#personal');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Nur als Ersatz, falls GSAP nicht geladen wurde – sonst übernimmt ScrollTrigger (siehe unten)
@@ -626,12 +635,21 @@ window.siteLenis = null;
 
         // Drohnenvideo: Parallax, butterweich an die Scrollposition gekoppelt
         const media = document.querySelector('.video-hero-media');
-        const videoSection = document.querySelector('.video-hero');
+        const videoSection = document.querySelector('#personal');
         if (media && videoSection) {
             gsap.fromTo(media,
                 { yPercent: -12, scale: 1.2 },
                 { yPercent: 12, scale: 1.2, ease: 'none',
                   scrollTrigger: { trigger: videoSection, start: 'top bottom', end: 'bottom top', scrub: true } });
+        }
+
+        // Reptilien-Shop: gleicher Parallax-Effekt für die Bildfolge (Zoom und Überblenden macht das CSS)
+        const shopMedia = document.querySelector('.shop-hero-media');
+        if (shopMedia) {
+            gsap.fromTo(shopMedia,
+                { yPercent: -5 },
+                { yPercent: 5, ease: 'none',
+                  scrollTrigger: { trigger: '#reptilien-shop', start: 'top bottom', end: 'bottom top', scrub: true } });
         }
 
         // Bilder können später nachladen und die Seitenhöhe ändern -> Positionen neu berechnen

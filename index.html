@@ -26,6 +26,7 @@
         <ul class="nav-menu" id="navMenu">
             <li><a href="#home" data-i18n="nav.home">Start</a></li>
             <li><a href="#finanzwabe">Finanzwabe</a></li>
+            <li><a href="#reptilien-shop" data-i18n="nav.shop">Reptilien-Shop</a></li>
             <li><a href="#about" data-i18n="nav.about">Über mich</a></li>
             <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
             <li><a href="#certifications" data-i18n="nav.certifications">Zertifikate</a></li>
@@ -199,12 +200,32 @@
                 <div class="project-tags"><span>AWS S3</span><span>HTML/CSS/JS</span></div>
                 <span class="project-status" data-i18n="projects.inProgress">In Arbeit</span>
             </article>
+            <article class="project-card">
+                <h4 data-i18n="nav.shop">Reptilien-Shop</h4>
+                <p data-i18n="projects.shopDesc">Kleiner Shop für meine 3D-Drucke, komplett serverless auf AWS: Anfragen laufen über API Gateway und Lambda, die Infrastruktur ist mit Terraform beschrieben, getrennt in Test- und Live-Umgebung.</p>
+                <div class="project-tags"><span>S3</span><span>CloudFront</span><span>Lambda</span><span>Terraform</span></div>
+                <a href="https://d37cv43dg9n3ga.cloudfront.net" target="_blank" rel="noopener" data-i18n="shop.cta">Zum Shop →</a>
+            </article>
             <article class="project-card placeholder">
                 <h4>Sky SQL</h4>
                 <p data-i18n="projects.p4Desc">Datenbank-Projekt — Code ist fertig, Upload auf GitHub folgt in Kürze.</p>
                 <div class="project-tags"><span>SQL</span><span>Python</span></div>
                 <span class="project-status" data-i18n="projects.comingSoon">Demnächst auf GitHub</span>
             </article>
+        </div>
+    </section>
+
+    <section class="video-hero shop-hero" id="reptilien-shop">
+        <div class="shop-hero-media">
+            <img src="assets/shop/hai.jpg" alt="Beweglicher Hai aus dem 3D-Drucker" width="1200" height="760" loading="lazy">
+            <img src="assets/shop/gecko.jpg" alt="" width="900" height="580" loading="lazy">
+            <img src="assets/shop/schlange.jpg" alt="" width="900" height="580" loading="lazy">
+        </div>
+        <div class="video-hero-overlay"></div>
+        <div class="video-hero-text">
+            <h3 data-i18n="shop.heading">3D-gedruckte Reptilien</h3>
+            <p data-i18n="shop.sub">Bewegliche Figuren aus meinem 3D-Drucker</p>
+            <a class="button" href="https://d37cv43dg9n3ga.cloudfront.net" target="_blank" rel="noopener" data-i18n="shop.cta">Zum Shop →</a>
         </div>
     </section>
 
@@ -265,6 +286,7 @@
     <div class="footer-links">
         <a href="#home" data-i18n="nav.home">Start</a>
         <a href="finanzwabe/index.html">Finanzwabe</a>
+        <a href="https://d37cv43dg9n3ga.cloudfront.net" target="_blank" rel="noopener" data-i18n="nav.shop">Reptilien-Shop</a>
         <a href="drohne/index.html" data-i18n="footer.drone">Drohne</a>
         <a href="https://github.com/Soerenneumann1985" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/s%C3%B6ren-neumann-cloud77" target="_blank" rel="noopener">LinkedIn</a>
