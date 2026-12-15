@@ -120,21 +120,22 @@ contactForm.addEventListener('submit', (e) => {
 });
 
 
-// ==================== Matrix-Regen im Hero ====================
+// ==================== Matrix-Regen über die ganze Seite ====================
 (function () {
     document.documentElement.classList.add('js');
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.getElementById('matrix');
-    const hero = document.getElementById('home');
-    if (!canvas || !hero) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    // Halbbreite Katakana, chinesische Zeichen und Ziffern wie im Film
+    // Katakana, chinesische Zeichen und Ziffern wie im Film
     const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン' +
         '无限飞行天空梦想未来数据云端电龙风光速自由0123456789';
     const chars = Array.from(glyphs);
-    const fontSize = 18;
+    const small = window.innerWidth < 700;
+    const fontSize = small ? 20 : 18;
+    const frameMs = small ? 80 : 55; // auf dem Handy seltener zeichnen
     let columns = 0;
     let drops = [];
     let width = 0;
@@ -144,27 +145,28 @@ contactForm.addEventListener('submit', (e) => {
 
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = hero.clientWidth;
-        height = hero.clientHeight;
+        width = window.innerWidth;
+        height = window.innerHeight;
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, width, height);
         columns = Math.ceil(width / fontSize);
-        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+        // auf dem Handy nur jede zweite Spalte, das spart Rechenzeit
+        drops = Array.from({ length: columns }, (_, i) => (small && i % 2) ? null : Math.floor(Math.random() * -40));
     }
 
     function drawFrame() {
-        // halbtransparentes Schwarz lässt die Spuren langsam verblassen
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+        // Spuren verblassen lassen, ohne den Hintergrund zu übermalen
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
         ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
         ctx.font = fontSize + 'px "Courier New", monospace';
 
         for (let i = 0; i < columns; i++) {
+            if (drops[i] === null) continue;
             const y = drops[i] * fontSize;
             const ch = chars[Math.floor(Math.random() * chars.length)];
-            // vorderstes Zeichen hell, der Rest grün
             ctx.fillStyle = Math.random() > 0.97 ? '#e8fff6' : '#00ff9c';
             ctx.fillText(ch, i * fontSize, y);
             if (y > height && Math.random() > 0.975) drops[i] = 0;
@@ -174,7 +176,7 @@ contactForm.addEventListener('submit', (e) => {
 
     function loop(now) {
         if (!running) return;
-        if (now - lastTick > 55) {
+        if (now - lastTick > frameMs) {
             lastTick = now;
             drawFrame();
         }
@@ -190,19 +192,60 @@ contactForm.addEventListener('submit', (e) => {
     function stop() { running = false; }
 
     resize();
-    window.addEventListener('resize', resize);
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+    });
 
     if (reduceMotion) {
-        // ein einziges ruhiges Standbild
-        for (let i = 0; i < 40; i++) drawFrame();
+        for (let i = 0; i < 40; i++) drawFrame(); // ein ruhiges Standbild
     } else {
-        // nur zeichnen, solange der Hero sichtbar und der Tab im Vordergrund ist
-        new IntersectionObserver(entries => {
-            entries[0].isIntersecting ? start() : stop();
-        }).observe(hero);
+        start();
         document.addEventListener('visibilitychange', () => {
             document.hidden ? stop() : start();
         });
+    }
+
+    // ---- Scroll-Fortschritt, Drohnen-Parallax ----
+    const bar = document.getElementById('scrollProgress');
+    const drone = document.querySelector('.drone-icon');
+    let ticking = false;
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+            if (drone && !reduceMotion && window.scrollY < 900) {
+                drone.style.translate = '0 ' + (window.scrollY * 0.12) + 'px';
+            }
+            ticking = false;
+        });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ---- Kennzahlen hochzählen ----
+    const nums = document.querySelectorAll('.stat-num');
+    function countUp(el) {
+        const target = Number(el.dataset.count);
+        if (reduceMotion) { el.textContent = target; return; }
+        const t0 = performance.now();
+        const dur = 1400;
+        (function tick(now) {
+            const p = Math.min((now - t0) / dur, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+    }
+    if ('IntersectionObserver' in window) {
+        const co = new IntersectionObserver((entries, obs) => {
+            entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); obs.unobserve(e.target); } });
+        }, { threshold: 0.6 });
+        nums.forEach(n => co.observe(n));
+    } else {
+        nums.forEach(n => { n.textContent = n.dataset.count; });
     }
 
     // ---- Tipp-Zeile: "Wake up, Neo..." ----

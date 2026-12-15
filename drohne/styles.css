@@ -621,16 +621,14 @@ p{
 }
 
 .matrix-canvas{
-    position:absolute;
+    /* über die ganze Seite: bleibt beim Scrollen stehen, der Regen läuft also überall */
+    position:fixed;
     inset:0;
     width:100%;
     height:100%;
-    z-index:0;
-    opacity:.55;
+    z-index:-1;
+    opacity:.5;
     pointer-events:none;
-    /* oben und unten weich ausblenden, damit der Regen nicht hart endet */
-    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
 .matrix-line{
@@ -834,4 +832,118 @@ p{
 
 @media (prefers-reduced-motion: reduce){
     .video-play-icon{ animation:none; }
+}
+
+
+/* ==================== Runde 2: mehr Bewegung ==================== */
+.scroll-progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:3px;
+    width:100%;
+    transform-origin:0 50%;
+    transform:scaleX(0);
+    background:linear-gradient(90deg, var(--matrix), #60a5fa, #a78bfa);
+    box-shadow:0 0 12px rgba(0,255,156,.8);
+    z-index:1500;
+    pointer-events:none;
+}
+
+/* Kennzahlen-Leiste direkt unter dem Hero */
+.stat-strip{
+    max-width:1100px;
+    margin:-2rem auto 0;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:14px;
+    position:relative;
+    z-index:2;
+}
+
+.stat{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:18px 8px 14px;
+    background:rgba(15,23,42,.72);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(0,255,156,.3);
+    border-radius:18px;
+    box-shadow:0 0 22px rgba(0,255,156,.12);
+    font-family:'Courier New', monospace;
+    transition:transform .3s, box-shadow .3s;
+}
+
+.stat:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 34px rgba(0,255,156,.35);
+}
+
+.stat-num{
+    font-size:2rem;
+    font-weight:700;
+    color:var(--matrix);
+    text-shadow:0 0 12px rgba(0,255,156,.7);
+    line-height:1.1;
+}
+
+.stat-unit{ color:#e2e8f0; font-size:.95rem; }
+.stat-label{ color:var(--text-muted); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+
+/* Überschriften: grüner Balken wächst unter dem Titel, sobald er sichtbar wird */
+.specs-section h2,
+.gallery-section h2,
+.features-section h2,
+.contact-section h2,
+.video-section h2{
+    position:relative;
+    padding-bottom:18px;
+}
+
+.specs-section h2::after,
+.gallery-section h2::after,
+.features-section h2::after,
+.contact-section h2::after,
+.video-section h2::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:0;
+    width:90px;
+    height:3px;
+    border-radius:3px;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, var(--matrix), transparent);
+    box-shadow:0 0 12px rgba(0,255,156,.8);
+}
+
+/* Galerie: versetzte Kacheln und leichter Kippeffekt */
+@media (min-width:700px){
+    .gallery-item:nth-child(even){ margin-top:28px; }
+}
+
+.gallery-image img{ transition:transform .6s ease; }
+.gallery-item:hover .gallery-image img{ transform:scale(1.12); }
+
+/* Features: abwechselnd von links und rechts */
+.js .feature.reveal:nth-child(odd){ transform:translateX(-40px); }
+.js .feature.reveal:nth-child(even){ transform:translateX(40px); }
+.js .feature.reveal.visible{ transform:none; }
+
+/* Drohne schwebt zusätzlich mit dem Scrollen */
+.drone-icon{ will-change:transform; }
+
+@media (max-width:700px){
+    .stat-strip{ grid-template-columns:repeat(3, 1fr); margin-top:0; gap:10px; }
+    .stat-num{ font-size:1.5rem; }
+    .stat-label{ font-size:.62rem; letter-spacing:1px; }
+    .matrix-canvas{ opacity:.4; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .stat, .gallery-image img{ transition:none; }
+    .js .feature.reveal:nth-child(odd),
+    .js .feature.reveal:nth-child(even){ transform:none; }
 }
