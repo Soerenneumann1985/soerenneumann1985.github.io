@@ -7,7 +7,7 @@
     <meta name="description" content="Luftaufnahmen und technische Daten meiner DJI Neo Drohne.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
     <canvas id="matrix" class="matrix-canvas" aria-hidden="true"></canvas>
@@ -33,7 +33,7 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <span class="eyebrow">DJI Neo</span>
+            <span class="eyebrow neo-title">DJI Neo</span>
             <p class="matrix-line" aria-hidden="true"><span id="matrixTyped"></span><span class="matrix-cursor">█</span></p>
             <h1 class="glitch" data-text="Aus der Vogelperspektive">Aus der Vogelperspektive</h1>
             <p>Kompakt, kraftvoll und unglaublich vielseitig. Aufnahmen meiner DJI Neo Drohne in professioneller Qualität.</p>
@@ -55,16 +55,12 @@
         <div class="stat"><span class="stat-num" data-count="135">0</span><span class="stat-unit">g</span><span class="stat-label">Gewicht</span></div>
     </section>
 
-    <!-- Video Section: YouTube wird erst nach Klick geladen (Datenschutz) -->
+    <!-- Video Section: direkt eingebettet -->
     <section id="video" class="video-section">
         <div class="container">
             <h2>Mein Flug im Video</h2>
-            <div class="video-frame" id="videoFrame" data-video-id="03mx-PAaozA" data-title="DJI NEO Drohnenflug über schöner Landschaft">
-                <button class="video-play" type="button" id="videoPlay" aria-label="Video abspielen">
-                    <span class="video-play-icon" aria-hidden="true">▶</span>
-                    <span class="video-play-title">DJI NEO Drohnenflug über schöner Landschaft</span>
-                    <span class="video-play-note">Mit dem Klick wird das Video von YouTube geladen. Dabei werden Daten an YouTube übertragen (<a href="../datenschutz.html#youtube">Datenschutz</a>).</span>
-                </button>
+            <div class="video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/03mx-PAaozA?rel=0" title="DJI NEO Drohnenflug über schöner Landschaft" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <p class="video-link"><a href="https://www.youtube.com/watch?v=03mx-PAaozA" target="_blank" rel="noopener">Auf YouTube ansehen →</a></p>
         </div>
@@ -217,7 +213,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 <script src="../hexrain.js" defer></script>
 </body>
 </html>

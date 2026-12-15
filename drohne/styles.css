@@ -919,14 +919,6 @@ p{
     box-shadow:0 0 12px rgba(0,255,156,.8);
 }
 
-/* Galerie: versetzte Kacheln und leichter Kippeffekt */
-@media (min-width:700px){
-    .gallery-item:nth-child(even){ margin-top:28px; }
-}
-
-.gallery-image img{ transition:transform .6s ease; }
-.gallery-item:hover .gallery-image img{ transform:scale(1.12); }
-
 /* Features: abwechselnd von links und rechts */
 .js .feature.reveal:nth-child(odd){ transform:translateX(-40px); }
 .js .feature.reveal:nth-child(even){ transform:translateX(40px); }
@@ -943,7 +935,7 @@ p{
 }
 
 @media (prefers-reduced-motion: reduce){
-    .stat, .gallery-image img{ transition:none; }
+    .stat{ transition:none; }
     .js .feature.reveal:nth-child(odd),
     .js .feature.reveal:nth-child(even){ transform:none; }
 }
@@ -953,4 +945,29 @@ p{
 @media (max-width:700px){
     .js .feature.reveal:nth-child(odd){ transform:translateX(-24px); }
     .js .feature.reveal:nth-child(even){ transform:translateX(24px); }
+}
+
+
+/* ==================== Große Titelzeile "DJI Neo" ==================== */
+.eyebrow.neo-title{
+    display:block;
+    font-size:clamp(3.4rem, 9vw, 7rem);
+    font-weight:700;
+    line-height:1;
+    letter-spacing:.08em;
+    margin-bottom:18px;
+    color:var(--matrix);
+    text-shadow:0 0 18px rgba(0,255,156,.65), 0 0 46px rgba(0,255,156,.35);
+}
+
+.hero-content h1{ font-size:3.6rem; }
+
+@media(max-width:768px){
+    .hero-content h1{ font-size:2.4rem; }
+}
+
+/* Die vier Produktinformations-Kacheln stehen auf breiten Bildschirmen in einer Reihe */
+@media (min-width:1000px){
+    .specs-grid{ grid-template-columns:repeat(4, 1fr); gap:1.5rem; }
+    .spec-card{ padding:1.8rem; }
 }
