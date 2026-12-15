@@ -947,3 +947,10 @@ p{
     .js .feature.reveal:nth-child(odd),
     .js .feature.reveal:nth-child(even){ transform:none; }
 }
+
+/* Die seitlich einfliegenden Features dürfen die Seite nicht breiter machen */
+.features-section{ overflow-x:clip; }
+@media (max-width:700px){
+    .js .feature.reveal:nth-child(odd){ transform:translateX(-24px); }
+    .js .feature.reveal:nth-child(even){ transform:translateX(24px); }
+}
