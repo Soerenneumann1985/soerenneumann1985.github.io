@@ -613,3 +613,127 @@ p{
         font-size:1.9rem;
     }
 }
+
+
+/* ==================== Matrix-Thema (DJI Neo) ==================== */
+:root{
+    --matrix:#00ff9c;
+}
+
+.matrix-canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    opacity:.55;
+    pointer-events:none;
+    /* oben und unten weich ausblenden, damit der Regen nicht hart endet */
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.matrix-line{
+    font-family:'Courier New', monospace;
+    font-size:15px !important;
+    color:var(--matrix) !important;
+    margin:0 0 10px !important;
+    min-height:1.6em;
+    letter-spacing:1px;
+    text-shadow:0 0 10px rgba(0,255,156,.7);
+}
+
+.matrix-cursor{
+    animation:blink 1s steps(1) infinite;
+    margin-left:2px;
+}
+
+@keyframes blink{
+    50%{ opacity:0; }
+}
+
+/* Glitch auf der Überschrift: zwei farbige Kopien, die kurz versetzt aufblitzen */
+.glitch{
+    position:relative;
+}
+
+.glitch::before,
+.glitch::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    overflow:hidden;
+    pointer-events:none;
+    opacity:0;
+}
+
+.glitch::before{
+    color:#00ff9c;
+    text-shadow:none;
+    animation:glitch-a 6s infinite;
+}
+
+.glitch::after{
+    color:#a78bfa;
+    text-shadow:none;
+    animation:glitch-b 6s infinite;
+}
+
+@keyframes glitch-a{
+    0%, 90%, 100%{ opacity:0; transform:translate(0); clip-path:inset(0 0 0 0); }
+    91%{ opacity:.85; transform:translate(-4px, 1px); clip-path:inset(10% 0 55% 0); }
+    93%{ opacity:.85; transform:translate(3px, -1px); clip-path:inset(60% 0 8% 0); }
+    95%{ opacity:.85; transform:translate(-2px, 0); clip-path:inset(30% 0 35% 0); }
+    97%{ opacity:0; }
+}
+
+@keyframes glitch-b{
+    0%, 90%, 100%{ opacity:0; transform:translate(0); clip-path:inset(0 0 0 0); }
+    92%{ opacity:.8; transform:translate(4px, -1px); clip-path:inset(50% 0 20% 0); }
+    94%{ opacity:.8; transform:translate(-3px, 1px); clip-path:inset(5% 0 70% 0); }
+    96%{ opacity:0; }
+}
+
+/* Drohnenbild: grünes Leuchten wie ein Bildschirm in der Matrix */
+.drone-icon{
+    animation:float 5s ease-in-out infinite, matrix-glow 4s ease-in-out infinite;
+}
+
+@keyframes matrix-glow{
+    0%, 100%{ border-color:rgba(0,255,156,.25); box-shadow:0 25px 70px rgba(0,0,0,.35), 0 0 20px rgba(0,255,156,.15); }
+    50%{ border-color:rgba(0,255,156,.7); box-shadow:0 25px 70px rgba(0,0,0,.35), 0 0 45px rgba(0,255,156,.45); }
+}
+
+/* Weicher Auftritt der Karten beim Scrollen (nur wenn JavaScript läuft) */
+.js .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+}
+
+.js .reveal.visible{
+    opacity:1;
+    transform:none;
+}
+
+.spec-card:hover,
+.feature:hover{
+    box-shadow:0 0 28px rgba(0,255,156,.25);
+    border-color:rgba(0,255,156,.5);
+}
+
+/* Wer Bewegung im System abgeschaltet hat, bekommt eine ruhige Seite */
+@media (prefers-reduced-motion: reduce){
+    .glitch::before, .glitch::after,
+    .matrix-cursor,
+    .drone-icon{
+        animation:none;
+    }
+    .js .reveal{
+        opacity:1;
+        transform:none;
+        transition:none;
+    }
+}

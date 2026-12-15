@@ -1555,3 +1555,26 @@ html.lenis-smooth{
         animation:none;
     }
 }
+
+/* Projekte: Hinweis auf der Shop-Karte und Sammelkarte */
+.project-card .project-note{
+    margin:12px 0;
+    padding:10px 12px;
+    border-left:3px solid #34d399;
+    background:rgba(52,211,153,0.08);
+    border-radius:8px;
+    font-size:14px;
+}
+.project-list{
+    list-style:none;
+    margin:0 0 14px;
+    padding:0;
+    display:grid;
+    gap:12px;
+}
+.project-list li{
+    font-size:14px;
+    line-height:1.5;
+    opacity:.92;
+}
+.project-list strong{ display:block; }

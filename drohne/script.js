@@ -118,3 +118,131 @@ contactForm.addEventListener('submit', (e) => {
     }
     // Ansonsten normal absenden -> öffnet das E-Mail-Programm (mailto)
 });
+
+
+// ==================== Matrix-Regen im Hero ====================
+(function () {
+    document.documentElement.classList.add('js');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('matrix');
+    const hero = document.getElementById('home');
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+
+    // Halbbreite Katakana, chinesische Zeichen und Ziffern wie im Film
+    const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン' +
+        '无限飞行天空梦想未来数据云端电龙风光速自由0123456789';
+    const chars = Array.from(glyphs);
+    const fontSize = 18;
+    let columns = 0;
+    let drops = [];
+    let width = 0;
+    let height = 0;
+    let running = false;
+    let lastTick = 0;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, width, height);
+        columns = Math.ceil(width / fontSize);
+        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+    }
+
+    function drawFrame() {
+        // halbtransparentes Schwarz lässt die Spuren langsam verblassen
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+        ctx.fillRect(0, 0, width, height);
+        ctx.font = fontSize + 'px "Courier New", monospace';
+
+        for (let i = 0; i < columns; i++) {
+            const y = drops[i] * fontSize;
+            const ch = chars[Math.floor(Math.random() * chars.length)];
+            // vorderstes Zeichen hell, der Rest grün
+            ctx.fillStyle = Math.random() > 0.97 ? '#e8fff6' : '#00ff9c';
+            ctx.fillText(ch, i * fontSize, y);
+            if (y > height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+
+    function loop(now) {
+        if (!running) return;
+        if (now - lastTick > 55) {
+            lastTick = now;
+            drawFrame();
+        }
+        requestAnimationFrame(loop);
+    }
+
+    function start() {
+        if (running || reduceMotion) return;
+        running = true;
+        requestAnimationFrame(loop);
+    }
+
+    function stop() { running = false; }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    if (reduceMotion) {
+        // ein einziges ruhiges Standbild
+        for (let i = 0; i < 40; i++) drawFrame();
+    } else {
+        // nur zeichnen, solange der Hero sichtbar und der Tab im Vordergrund ist
+        new IntersectionObserver(entries => {
+            entries[0].isIntersecting ? start() : stop();
+        }).observe(hero);
+        document.addEventListener('visibilitychange', () => {
+            document.hidden ? stop() : start();
+        });
+    }
+
+    // ---- Tipp-Zeile: "Wake up, Neo..." ----
+    const typed = document.getElementById('matrixTyped');
+    if (typed) {
+        const lines = ['Wake up, Neo…', 'Follow the white drone.', 'Knock, knock, Neo.'];
+        if (reduceMotion) {
+            typed.textContent = lines[0];
+        } else {
+            let line = 0;
+            let pos = 0;
+            const step = () => {
+                if (pos <= lines[line].length) {
+                    typed.textContent = lines[line].slice(0, pos++);
+                    setTimeout(step, 85);
+                } else {
+                    setTimeout(() => { pos = 0; line = (line + 1) % lines.length; step(); }, 2200);
+                }
+            };
+            step();
+        }
+    }
+
+    // ---- Karten beim Scrollen einblenden ----
+    const items = document.querySelectorAll('.spec-card, .gallery-item, .feature');
+    items.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 4) * 90 + 'ms';
+    });
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+    } else {
+        const io = new IntersectionObserver((entries, obs) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        items.forEach(el => io.observe(el));
+    }
+})();

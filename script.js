@@ -69,24 +69,25 @@ const translations = {
     'projects.heading': { de: 'Projekte', en: 'Projects' },
     'projects.sub': { de: 'Eine Auswahl an Arbeiten aus Ausbildung und Selbstlernen.', en: 'A selection of work from my training and self-learning.' },
     'projects.p1Title': { de: 'Animals Web Generator', en: 'Animals Web Generator' },
-    'projects.p1Desc': {
-        de: 'Python-Skript, das Tierdaten über eine externe API abruft und daraus automatisch eine statische HTML-Seite generiert. Nutzt requests und python-dotenv für die API-Key-Verwaltung.',
-        en: 'Python script that fetches animal data from an external API and automatically generates a static HTML page from it. Uses requests and python-dotenv for API key management.'
-    },
+    'projects.p1Short': { de: 'holt Tierdaten über eine API und erzeugt eine HTML-Seite.', en: 'fetches animal data from an API and generates an HTML page.' },
     'projects.p2Title': { de: 'Penguin Analysis', en: 'Penguin Analysis' },
-    'projects.p2Desc': {
-        de: 'Datenanalyse und Visualisierung des Palmer-Penguins-Datensets: Kennzahlen pro Pinguinart, Streudiagramme und Balkendiagramme mit pandas, seaborn und matplotlib. Inklusive Tests mit pytest.',
-        en: 'Data analysis and visualization of the Palmer Penguins dataset: per-species statistics, scatter plots and bar charts using pandas, seaborn and matplotlib. Includes tests with pytest.'
+    'projects.p2Short': { de: 'Datenanalyse mit pandas, seaborn und pytest.', en: 'data analysis with pandas, seaborn and pytest.' },
+    'projects.moreTitle': { de: 'Weitere Python-Übungen', en: 'More Python exercises' },
+    'projects.code': { de: 'Code →', en: 'Code →' },
+    'projects.gmTitle': { de: 'GroceryMate auf AWS', en: 'GroceryMate on AWS' },
+    'projects.gmDesc': {
+        de: 'Online-Shop hochverfügbar auf AWS, komplett in Terraform: Auto Scaling hinter Load Balancer und CloudFront, RDS PostgreSQL mit täglichen Backups, Zugangsdaten im Secrets Manager. Änderungen gehen über eine GitHub-Actions-Pipeline live, mit Freigabe und per OIDC ohne gespeicherte AWS-Schlüssel. Kursprojekt bei Masterschool: Die App kommt aus dem Kurs, Infrastruktur und Pipeline habe ich aufgebaut.',
+        en: 'Highly available online shop on AWS, fully in Terraform: Auto Scaling behind a load balancer and CloudFront, RDS PostgreSQL with daily backups, credentials in Secrets Manager. Changes go live through a GitHub Actions pipeline with approval and OIDC, with no stored AWS keys. A Masterschool course project: the app comes from the course, I built the infrastructure and the pipeline.'
     },
-    'projects.p3Title': { de: 'Diese Homepage auf AWS', en: 'This Homepage on AWS' },
-    'projects.p3Desc': {
-        de: 'Diese Website selbst ist mein erstes Cloud-Projekt: statisches Hosting über Amazon S3, aufgebaut mit HTML, CSS und JavaScript.',
-        en: 'This website itself is my first cloud project: static hosting via Amazon S3, built with HTML, CSS and JavaScript.'
+    'projects.p4Desc': {
+        de: 'Web-App mit Kommandozeile und JSON-API für einen US-Flugverspätungs-Datensatz in SQLite: Flug nach ID, Flüge pro Datum, die größten Verspätungen je Airline oder Abflughafen und CSV-Export. Mit automatischer Prüfung über GitHub Actions.',
+        en: 'Web app with a command-line mode and JSON API for a US flight-delay dataset in SQLite: flight by ID, flights by date, the biggest delays per airline or origin airport, and CSV export. Checked automatically with GitHub Actions.'
     },
-    'projects.p4Desc': { de: 'Datenbank-Projekt — Code ist fertig, Upload auf GitHub folgt in Kürze.', en: 'Database project — code is finished, GitHub upload coming soon.' },
+    'projects.shopNew': {
+        de: 'Neu: Die 3D-gedruckten Reptilien gibt es jetzt auch in <strong>Grün</strong>. Anfragen gern per E-Mail an <a href="mailto:soerenneumann85@gmx.de">soerenneumann85@gmx.de</a>.',
+        en: 'New: the 3D-printed reptiles are now also available in <strong>green</strong>. Inquiries welcome by email at <a href="mailto:soerenneumann85@gmx.de">soerenneumann85@gmx.de</a>.'
+    },
     'projects.viewCode': { de: 'Code ansehen →', en: 'View code →' },
-    'projects.inProgress': { de: 'In Arbeit', en: 'In progress' },
-    'projects.comingSoon': { de: 'Demnächst auf GitHub', en: 'Coming soon on GitHub' },
 
     'contact.heading': { de: 'Schreib mir eine E-Mail', en: 'Send me an email' },
     'contact.copy': { de: 'Adresse kopieren', en: 'Copy address' },

@@ -183,34 +183,31 @@
                 <a href="finanzwabe/index.html" data-i18n="projects.fwCta">Zur Produktseite →</a>
             </article>
             <article class="project-card">
-                <h4 data-i18n="projects.p1Title">Animals Web Generator</h4>
-                <p data-i18n="projects.p1Desc">Python-Skript, das Tierdaten über eine externe API abruft und daraus automatisch eine statische HTML-Seite generiert. Nutzt requests und python-dotenv für die API-Key-Verwaltung.</p>
-                <div class="project-tags"><span>Python</span><span>API</span><span>HTML</span></div>
-                <a href="https://github.com/Soerenneumann1985/My-Zootopia" target="_blank" rel="noopener" data-i18n="projects.viewCode">Code ansehen →</a>
-            </article>
-            <article class="project-card">
-                <h4 data-i18n="projects.p2Title">Penguin Analysis</h4>
-                <p data-i18n="projects.p2Desc">Datenanalyse und Visualisierung des Palmer-Penguins-Datensets: Kennzahlen pro Pinguinart, Streudiagramme und Balkendiagramme mit pandas, seaborn und matplotlib. Inklusive Tests mit pytest.</p>
-                <div class="project-tags"><span>Python</span><span>pandas</span><span>seaborn</span></div>
-                <a href="https://github.com/Soerenneumann1985/penguin-analysis" target="_blank" rel="noopener" data-i18n="projects.viewCode">Code ansehen →</a>
-            </article>
-            <article class="project-card">
-                <h4 data-i18n="projects.p3Title">Diese Homepage auf AWS</h4>
-                <p data-i18n="projects.p3Desc">Diese Website selbst ist mein erstes Cloud-Projekt: statisches Hosting über Amazon S3, aufgebaut mit HTML, CSS und JavaScript.</p>
-                <div class="project-tags"><span>AWS S3</span><span>HTML/CSS/JS</span></div>
-                <span class="project-status" data-i18n="projects.inProgress">In Arbeit</span>
+                <h4 data-i18n="projects.gmTitle">GroceryMate auf AWS</h4>
+                <p data-i18n="projects.gmDesc">Online-Shop hochverfügbar auf AWS, komplett in Terraform: Auto Scaling hinter Load Balancer und CloudFront, RDS PostgreSQL mit täglichen Backups, Zugangsdaten im Secrets Manager. Änderungen gehen über eine GitHub-Actions-Pipeline live, mit Freigabe und per OIDC ohne gespeicherte AWS-Schlüssel. Kursprojekt bei Masterschool: Die App kommt aus dem Kurs, Infrastruktur und Pipeline habe ich aufgebaut.</p>
+                <div class="project-tags"><span>AWS</span><span>Terraform</span><span>GitHub Actions</span><span>RDS</span><span>Docker</span></div>
+                <a href="https://github.com/Soerenneumann1985/grocerymate-ssm" target="_blank" rel="noopener" data-i18n="projects.viewCode">Code ansehen →</a>
             </article>
             <article class="project-card">
                 <h4 data-i18n="nav.shop">Reptilien-Shop</h4>
                 <p data-i18n="projects.shopDesc">Kleiner Shop für meine 3D-Drucke, komplett serverless auf AWS: Anfragen laufen über API Gateway und Lambda, die Infrastruktur ist mit Terraform beschrieben, getrennt in Test- und Live-Umgebung.</p>
+                <p class="project-note" data-i18n="projects.shopNew" data-i18n-html>Neu: Die 3D-gedruckten Reptilien gibt es jetzt auch in <strong>Grün</strong>. Anfragen gern per E-Mail an <a href="mailto:soerenneumann85@gmx.de">soerenneumann85@gmx.de</a>.</p>
                 <div class="project-tags"><span>S3</span><span>CloudFront</span><span>Lambda</span><span>Terraform</span></div>
                 <a href="https://d37cv43dg9n3ga.cloudfront.net" target="_blank" rel="noopener" data-i18n="shop.cta">Zum Shop →</a>
             </article>
-            <article class="project-card placeholder">
+            <article class="project-card">
                 <h4>Sky SQL</h4>
-                <p data-i18n="projects.p4Desc">Datenbank-Projekt — Code ist fertig, Upload auf GitHub folgt in Kürze.</p>
-                <div class="project-tags"><span>SQL</span><span>Python</span></div>
-                <span class="project-status" data-i18n="projects.comingSoon">Demnächst auf GitHub</span>
+                <p data-i18n="projects.p4Desc">Web-App mit Kommandozeile und JSON-API für einen US-Flugverspätungs-Datensatz in SQLite: Flug nach ID, Flüge pro Datum, die größten Verspätungen je Airline oder Abflughafen und CSV-Export. Mit automatischer Prüfung über GitHub Actions.</p>
+                <div class="project-tags"><span>SQL</span><span>SQLite</span><span>Python</span></div>
+                <a href="https://github.com/Soerenneumann1985/SKY-SQL-2" target="_blank" rel="noopener" data-i18n="projects.viewCode">Code ansehen →</a>
+            </article>
+            <article class="project-card collection">
+                <h4 data-i18n="projects.moreTitle">Weitere Python-Übungen</h4>
+                <ul class="project-list">
+                    <li><strong data-i18n="projects.p1Title">Animals Web Generator</strong> <span data-i18n="projects.p1Short">holt Tierdaten über eine API und erzeugt eine HTML-Seite.</span> <a href="https://github.com/Soerenneumann1985/My-Zootopia" target="_blank" rel="noopener" data-i18n="projects.code">Code →</a></li>
+                    <li><strong data-i18n="projects.p2Title">Penguin Analysis</strong> <span data-i18n="projects.p2Short">Datenanalyse mit pandas, seaborn und pytest.</span> <a href="https://github.com/Soerenneumann1985/penguin-analysis" target="_blank" rel="noopener" data-i18n="projects.code">Code →</a></li>
+                </ul>
+                <div class="project-tags"><span>Python</span><span>pandas</span><span>API</span></div>
             </article>
         </div>
     </section>
