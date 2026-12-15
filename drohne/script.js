@@ -246,3 +246,22 @@ contactForm.addEventListener('submit', (e) => {
         items.forEach(el => io.observe(el));
     }
 })();
+
+
+// ==================== YouTube erst nach Klick laden ====================
+(function () {
+    const frame = document.getElementById('videoFrame');
+    const button = document.getElementById('videoPlay');
+    if (!frame || !button) return;
+    button.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return; // Datenschutz-Link normal öffnen
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.videoId + '?autoplay=1&rel=0';
+        iframe.title = frame.dataset.title;
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        button.remove();
+        frame.appendChild(iframe);
+    });
+})();
